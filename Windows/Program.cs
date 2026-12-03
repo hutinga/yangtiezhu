@@ -16,7 +16,7 @@ using System.Windows.Threading;
 [assembly: AssemblyTitle("杨铁柱")]
 [assembly: AssemblyProduct("yangtiezhu")]
 [assembly: AssemblyCompany("yangtiezhu contributors")]
-[assembly: AssemblyVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.3.1.0")]
 
 namespace Yangtiezhu {
     internal static class Program {

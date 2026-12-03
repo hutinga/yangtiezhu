@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId=Yangtiezhu.DesktopCat
 AppName=杨铁柱
-AppVersion=0.3.0
+AppVersion=0.3.1
 AppPublisher=yangtiezhu contributors
 DefaultDirName={localappdata}\Programs\Yangtiezhu
 DefaultGroupName=杨铁柱
