@@ -16,7 +16,8 @@ using Forms = System.Windows.Forms;
 namespace Yangtiezhu {
     internal sealed class DesktopPet : Window {
         const double CatWidth=172, Floor=174;
-        readonly Dictionary<string,BitmapImage> art=new Dictionary<string,BitmapImage>();
+        Dictionary<string,BitmapImage> art;
+        internal Companion Selected { get; private set; }
         readonly Stopwatch clock=Stopwatch.StartNew();
         readonly Random random=new Random();
         readonly DispatcherTimer timer=new DispatcherTimer();
@@ -62,15 +63,7 @@ namespace Yangtiezhu {
         internal DesktopPet(bool testing) {
             smoke=testing;care=testing?new Care():Care.Load();
             Overlay(this,"杨铁柱");Width=230;Height=188;Content=canvas;
-            // Load bounded display-size sprites once. The image streams close after decoding.
-            var root=System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Resources");
-            foreach(var file in Directory.GetFiles(root,"*.png")) {
-                var img=new BitmapImage();
-                using(var stream=File.OpenRead(file)) {
-                    img.BeginInit();img.CacheOption=BitmapCacheOption.OnLoad;img.DecodePixelWidth=360;img.StreamSource=stream;img.EndInit();
-                }
-                img.Freeze();art[System.IO.Path.GetFileNameWithoutExtension(file)]=img;
-            }
+            SelectCompanion(Companion.All.FirstOrDefault(p=>p.id==care.CompanionId) ?? Companion.All[0], false);
             cat.RenderTransformOrigin=new Point(.5,.5);cat.RenderTransform=mirror;
             RenderOptions.SetBitmapScalingMode(cat,BitmapScalingMode.HighQuality);
             canvas.Children.Add(cat);Canvas.SetLeft(cat,26);Canvas.SetTop(cat,Floor-cat.Height);
@@ -108,10 +101,30 @@ namespace Yangtiezhu {
         MenuItem Item(ItemsControl menu,string name,Action action) {
             var item=new MenuItem {Header=name};item.Click+=delegate{action();};menu.Items.Add(item);return item;
         }
+        internal void SelectCompanion(Companion choice, bool persist) {
+            if (choice == Selected) return;
+            var frames = choice.Load();
+            art = frames;
+            Selected = choice;
+            care.CompanionId = choice.id;
+            cat.Source = art["seated"];
+            if (persist) Save();
+        }
+
         ContextMenu CreateMenu() {
             var menu=new ContextMenu();
             menu.Opened+=delegate{menuOpen=true;roamItem.IsChecked=care.Roam;secondaryItem.IsChecked=care.Secondary;visitsItem.IsChecked=care.Visits;autoItem.IsChecked=autoAI;};
             menu.Closed+=delegate{menuOpen=false;};
+            var companions = new MenuItem {Header="更换宠物"};
+            menu.Items.Add(companions);
+            foreach (var choice in Companion.All) {
+                var option = Item(companions, choice.title, delegate {
+                    try { SelectCompanion(choice, true); }
+                    catch (IOException) { Say("宠物图片缺失，请重新安装完整的安装包。", 4); }
+                });
+                option.Icon = new Image {Source=choice.Frame("seated", 42), Width=34, Height=28};
+                companions.SubmenuOpened += delegate { option.IsChecked = Selected == choice; };
+            }
             Item(menu,"摸摸头",delegate{Manual("purr",3,"呼噜噜……");care.Bond=Math.Min(9999,care.Bond+1);Save();});
             Item(menu,"钓一条鱼",delegate{care.Fish=Math.Min(99,care.Fish+1);Manual("tap",2,"鱼篓里有 "+care.Fish+" 条鱼。");Save();});
             Item(menu,"喂小鱼",delegate{if(care.Fish==0){Say("鱼篓空啦，去钓一条吧。",3);return;}care.Fish--;Manual("eat",4,"啊呜！");Save();});
@@ -161,7 +174,7 @@ namespace Yangtiezhu {
             CancelAI();var pending=new CancellationTokenSource();request=pending;
             if(line!=null)Say("我听着呢……",5);
             try {
-                var context=new {utterance=line,activity=move,fish=care.Fish,bond=care.Bond,pointer=Near()?"近":"远",recent=recent.ToArray()};
+                var context=new {companion=Selected.title,utterance=line,activity=move,fish=care.Fish,bond=care.Bond,pointer=Near()?"近":"远",recent=recent.ToArray()};
                 var scene=await director.Decide(context,pending.Token);
                 if(request!=pending || stopping)return;
                 sceneActive=true;reaction=scene.onNear;nearBefore=Near();

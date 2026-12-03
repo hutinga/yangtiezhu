@@ -5,7 +5,7 @@ extension PetView {
         let state = life.activity
         let beat = sin(phase * 6)
         if state == .asleep {
-            drawSprite(sleeping, in: NSRect(x: 10, y: 24 + bob * 0.5, width: 75, height: 45))
+            drawSprite(art.sleeping, in: NSRect(x: 10, y: 24 + bob * 0.5, width: 75, height: 45))
             label("z", x: 70, y: 31 + bob, width: 10, font: .systemFont(ofSize: 12), color: ink(0xf6d89e), align: .center)
             label("z", x: 80, y: 22 + bob, width: 10, font: .systemFont(ofSize: 9), color: ink(0xf6d89e), align: .center)
             return
@@ -26,11 +26,11 @@ extension PetView {
         let closed = (sleepy && sin(phase*1.3) > -0.2) || blink || lift > 0.9 || [.grooming, .purring].contains(state)
         let sprite: NSImage
         switch state {
-        case .watching: sprite = huntPoses[0][Int((2 + 2*sin(phase*1.4)).rounded())]
-        case .eating: sprite = eating
-        case .grooming: sprite = washing
-        case .playing: sprite = playing
-        default: sprite = closed ? blinking : seated
+        case .watching: sprite = art.huntPoses[0][Int((2 + 2*sin(phase*1.4)).rounded())]
+        case .eating: sprite = art.eating
+        case .grooming: sprite = art.washing
+        case .playing: sprite = art.playing
+        default: sprite = closed ? art.blinking : art.seated
         }
         NSGraphicsContext.saveGraphicsState()
         if strength > 0 {

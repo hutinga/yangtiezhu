@@ -26,7 +26,8 @@ foreach ($ref in $refs) {
 $sources = @(Get-ChildItem "$PSScriptRoot/*.cs" | ForEach-Object { $_.FullName })
 & "$fx/csc.exe" @options @sources
 if ($LASTEXITCODE -ne 0) { throw 'Compilation failed.' }
-Copy-Item "$root/Resources/*.png" $media -Force
+Copy-Item "$root/Resources/*.png","$root/Resources/companions.json" $media -Force
+Copy-Item "$root/Resources/companions" $media -Force -Recurse
 Copy-Item "$root/LICENSE","$root/ASSETS.md","$PSScriptRoot/README.md" $out -Force
 if ($Test) {
     $diagnostics = Join-Path $root 'build/windows-smoke.log'

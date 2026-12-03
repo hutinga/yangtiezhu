@@ -9,7 +9,7 @@ trap 'rm -rf "$stage"' EXIT
 app="$stage/root/杨铁柱.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp Info.plist "$app/Contents/Info.plist"
-cp Resources/* LICENSE ASSETS.md "$app/Contents/Resources/"
+cp -R Resources/* LICENSE ASSETS.md "$app/Contents/Resources/"
 for arch in arm64 x86_64; do
     xcrun swiftc -O -target "${arch}-apple-macosx13.0" -module-name yangtiezhu \
         -file-prefix-map "$PWD"=. Sources/*.swift -o "$stage/$arch"

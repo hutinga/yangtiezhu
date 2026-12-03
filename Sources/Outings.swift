@@ -58,11 +58,11 @@ private final class Walker: NSView {
             }
             var box = bounds.insetBy(dx: 0, dy: 4)
             if let pose = actionPose {
-                drawHuntCat(pet.huntPoses[pose][articulation], in:box, pose:pose, compression:compression)
+                drawHuntCat(pet.art.huntPoses[pose][articulation], in:box, pose:pose, compression:compression)
             } else {
                 let dip=box.height*compression
                 box.origin.y+=dip; box.size.height-=dip
-                drawSprite(pet.walkFrames[Int(stride) % pet.walkFrames.count], in:box)
+                drawSprite(pet.art.walkFrames[Int(stride) % pet.art.walkFrames.count], in:box)
             }
         } else { pet.drawCat(lift: 0, bob: sin(pet.phase) * 0.6) }
     }
@@ -122,7 +122,7 @@ private final class VisitView: NSView {
         let box = NSRect(x:x - boxWidth*amount/2, y:baseline - boxHeight*amount - boxHeight*0.16*act.height*motion,
                          width:boxWidth*amount, height:boxHeight*amount)
         if reduced {
-            drawSprite(pet.seated, in:box)
+            drawSprite(pet.art.seated, in:box)
         } else if let stage=game {
             if amount>0.001 {
                 let r=toyRect(amount)
@@ -135,13 +135,13 @@ private final class VisitView: NSView {
                 NSGraphicsContext.restoreGraphicsState()
             }
         } else if elapsed < 5.9 {
-            drawHuntCat(pet.huntPoses[act.pose][act.articulation], in:box, pose:act.pose, compression:act.compression)
+            drawHuntCat(pet.art.huntPoses[act.pose][act.articulation], in:box, pose:act.pose, compression:act.compression)
             let offset = act.insectOffset
             let spot = NSPoint(x:bounds.midX - boxWidth*(0.45+offset.x*0.48), y:baseline-boxHeight*(0.04+offset.y))
             drawFirefly(center:spot,radius:max(4,boxWidth*0.009),opacity:act.glow)
         } else {
             let f = Int((2 + 2*sin((elapsed-5.9)*3 - .pi/2)).rounded())
-            drawHuntCat(pet.huntPoses[7][f], in:box, pose:7, compression:0)
+            drawHuntCat(pet.art.huntPoses[7][f], in:box, pose:7, compression:0)
         }
         if progress < 0.65 { return }
         let hint = "点一下送我回去  ·  " + String(max(1, Int(ceil(duration - elapsed)))) + " 秒"

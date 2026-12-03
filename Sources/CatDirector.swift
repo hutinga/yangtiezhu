@@ -111,7 +111,7 @@ final class CatDirector: NSObject {
         let fresh=moves.filter{$0=="gesture" || !openings.suffix(2).contains($0)}
         let recentFirst=recentBodies.suffix(3).compactMap{$0.split(separator:"/").first.map(String.init)}
         let freshPoses=BodyPose.allCases.map(\.rawValue).filter{!recentFirst.contains($0)}
-        var context: [String:Any]=["event":line == nil ? "自己决定接下来做什么" : "主人和你说话","state":state,"recentActions":recent,"recentBodies":recentBodies,"freshOpeningPoses":freshPoses,"freshStarters":fresh,"pointer":outings.pointerContext,"lastInteraction":touchNote,"toyMoment":outings.toyMoment,"allowed":moves]
+        var context: [String:Any]=["companion":pet.art.companion.title,"event":line == nil ? "自己决定接下来做什么" : "主人和你说话","state":state,"recentActions":recent,"recentBodies":recentBodies,"freshOpeningPoses":freshPoses,"freshStarters":fresh,"pointer":outings.pointerContext,"lastInteraction":touchNote,"toyMoment":outings.toyMoment,"allowed":moves]
         if let line=line {context["utterance"]=String(line.prefix(500)); context["recentConversation"]=history}
         do {
             task=try gateway.decide(context:context) { [weak self] result in

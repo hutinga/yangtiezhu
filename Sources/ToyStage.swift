@@ -243,10 +243,10 @@ final class ToyStage: NSView {
         mirror.scaleX(by:facing>0 ? -1 : 1,yBy:1)
         mirror.concat()
         let rect=NSRect(x:-48,y:-75,width:96,height:75)
-        if trotting { drawSprite(pet.walkFrames[Int(stride)%24],in:rect) }
+        if trotting { drawSprite(pet.art.walkFrames[Int(stride)%24],in:rect) }
         else {
             let phase=Int((2+2*sin(age*(pose==1 ? 2.5 : 3.7))).rounded())
-            drawHuntCat(pet.huntPoses[pose][phase],in:rect,pose:pose,compression:charge)
+            drawHuntCat(pet.art.huntPoses[pose][phase],in:rect,pose:pose,compression:charge)
         }
         NSGraphicsContext.restoreGraphicsState()
         switch toy {

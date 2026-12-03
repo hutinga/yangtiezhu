@@ -16,7 +16,7 @@ using System.Windows.Threading;
 [assembly: AssemblyTitle("杨铁柱")]
 [assembly: AssemblyProduct("yangtiezhu")]
 [assembly: AssemblyCompany("yangtiezhu contributors")]
-[assembly: AssemblyVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.3.0.0")]
 
 namespace Yangtiezhu {
     internal static class Program {
@@ -56,6 +56,13 @@ namespace Yangtiezhu {
             m.Update(4,new Dictionary<string,Counter>{{"a",new Counter(12,0)}});
             Check(m.Download==0&&m.Upload==0,"counter reset");
             Check(pet.IsVisible&&pet.SpriteCount==70,"native window or sprite set");
+            foreach(var choice in Companion.All) {
+                pet.SelectCompanion(choice,false);
+                Check(pet.Selected==choice && pet.SpriteCount==70,"companion frame set");
+                pet.Manual("stride",2,"");pet.Tick();
+                pet.ShowVisit();pet.CloseVisit();
+            }
+            pet.SelectCompanion(Companion.All[0],false);
             foreach(string pose in new[]{"stride","hop","box","bubbles","groom","nap"}) {
                 pet.Manual(pose,2,"");pet.Tick();
                 Check(pet.ActivePose==pose,"pose transition");

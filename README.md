@@ -1,18 +1,24 @@
 # 杨铁柱桌宠
 
-一只会在桌面上陪你玩、显示实时网速的橘白短尾猫。安装后就能用，AI 陪伴可以稍后开启。
+七种会在桌面上陪你玩、显示实时网速的动物伙伴，默认是橘白短尾猫杨铁柱。安装后就能用，AI 陪伴可以稍后开启。
 
 ## 下载安装
 
-[![下载 Windows 安装包](docs/download-windows.svg)](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows-setup.exe) [![下载 Mac 安装包](docs/download-macos.svg)](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-macos-universal.pkg)
+[![下载 Windows 安装包](docs/download-windows.svg)](https://github.com/hutinga/yangtiezhu/releases/latest/download/yangtiezhu-windows-setup.exe) [![下载 Mac 安装包](docs/download-macos.svg)](https://github.com/hutinga/yangtiezhu/releases/latest/download/yangtiezhu-macos-universal.pkg)
 
-**Windows 10 / 11**　[直接下载 .exe](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows-setup.exe) → 双击安装 → 在开始菜单打开「杨铁柱」。需要 .NET Framework 4.8 或 4.8.1。
+**Windows 10 / 11**　[直接下载 .exe](https://github.com/hutinga/yangtiezhu/releases/latest/download/yangtiezhu-windows-setup.exe) → 双击安装 → 在开始菜单打开「杨铁柱」。需要 .NET Framework 4.8 或 4.8.1。
 
-**Mac（macOS 13 或更高）**　[直接下载 .pkg](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-macos-universal.pkg) → 双击安装 → 在「应用程序」打开「杨铁柱」。Apple 芯片和 Intel 芯片都选这个包。
+**Mac（macOS 13 或更高）**　[直接下载 .pkg](https://github.com/hutinga/yangtiezhu/releases/latest/download/yangtiezhu-macos-universal.pkg) → 双击安装 → 在「应用程序」打开「杨铁柱」。Apple 芯片和 Intel 芯片都选这个包。
 
-**Windows 免安装**　[直接下载 .zip](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows.zip) → 将整个压缩包解压到同一文件夹 → 双击里面的 `yangtiezhu.exe`。
+**Windows 免安装**　[直接下载 .zip](https://github.com/hutinga/yangtiezhu/releases/latest/download/yangtiezhu-windows.zip) → 将整个压缩包解压到同一文件夹 → 双击里面的 `yangtiezhu.exe`。
 
 安装包尚未做商业签名，Mac 版尚未公证。首次打开时，系统可能会提示开发者身份未验证。
+
+## 更换宠物
+
+右键桌宠或网速面板，打开「更换宠物」，点选喜欢的伙伴即可切换。下次启动会记住你的选择，亲密度和鱼篓由伙伴们共用。
+
+![可选伙伴，从左至右为橘白短尾猫、柴犬、哈士奇、赤狐、羊驼、雄鹿和栗色马](docs/companions.png)
 
 ## 第一次打开怎么玩
 
@@ -33,7 +39,7 @@
 ## macOS 数据流
 
 - 网速在本机通过系统网络接口的字节计数计算。应用偏好保存饱腹度、精力、鱼篓、位置、选项及近期动作类型。
-- 主动开启 AI 后，选定的服务会收到宠物状态、本地小时、鼠标相对猫咪的粗略远近，以及近期动作和玩具互动摘要。发送对话时还会附上本次输入及最多四轮对话上下文。
+- 主动开启 AI 后，选定的服务会收到选中的物种、宠物状态、本地小时、鼠标相对猫咪的粗略远近，以及近期动作和玩具互动摘要。发送对话时还会附上本次输入及最多四轮对话上下文。
 - 网速数值、桌面截图、文件、其他应用的设置和按键内容均不在模型请求中。应用只查询距最近一次输入事件的时间，用于在长时间离开时暂停自主请求。聊天上下文保存在内存中。
 
 ## macOS 源码构建

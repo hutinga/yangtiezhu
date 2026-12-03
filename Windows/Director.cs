@@ -23,7 +23,7 @@ namespace Yangtiezhu {
         internal static readonly HashSet<string> Poses = new HashSet<string> {
             "listen","peek","creep","coil","hop","tap","peer","stride","groom","nap","sit","purr","yarn","box","bubbles"
         };
-        const string Instruction = "你是橘白短尾桌宠杨铁柱。按当下状态、最近姿态和主人原话即兴安排身体动作，安静时少说话。" +
+        const string Instruction = "你是桌宠杨铁柱。根据 companion 指定的物种选择动作与口吻。按当下状态、最近姿态和主人原话即兴安排身体动作，安静时少说话。" +
           "输出 JSON 对象，body 为 1 至 8 个动作，onNear 可选，表示鼠标靠近时换成的 1 至 5 个动作。" +
           "每项含 pose、seconds（0.4 至 8）、travel（-1 至 1.5 个身长，负数后退）、say（简短中文，可为空）。" +
           "pose 只可选 listen 凝神、peek 探头、creep 潜行、coil 蓄力、hop 跳、tap 伸爪、peer 回看、stride 迈步、groom 洗脸、nap 打盹、sit 坐、purr 呼噜、yarn 玩毛线、box 藏纸箱、bubbles 戳泡泡。" +

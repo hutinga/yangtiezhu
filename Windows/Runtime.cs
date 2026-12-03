@@ -54,6 +54,7 @@ namespace Yangtiezhu {
     }
 
     public sealed class Care {
+        public string CompanionId {get;set;}
         public int Fish {get;set;}
         public int Bond {get;set;}
         public bool Roam {get;set;}

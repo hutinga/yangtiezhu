@@ -15,10 +15,6 @@ func speed(_ bytes: Double) -> (String, String) {
     return (String(format: index > 0 && value < 100 ? "%.1f" : "%.0f", value), units[index])
 }
 
-func catImage(_ name: String) -> NSImage {
-    NSImage(contentsOf: Bundle.main.url(forResource: name, withExtension: "png")!)!
-}
-
 func drawSprite(_ image: NSImage, in rect: NSRect) {
     let scale = min(rect.width / image.size.width, rect.height / image.size.height)
     let size = NSSize(width: image.size.width * scale, height: image.size.height * scale)
@@ -31,7 +27,8 @@ let petSize = NSSize(width: 260, height: 112)
 
 class PetView: NSView {
     var life: PetLife
-    let sleeping = NSImage(contentsOf: Bundle.main.url(forResource: "sleep", withExtension: "png")!)!
+    let companionDefaults: UserDefaults
+    var art: CompanionArt
     let landscape = NSImage(contentsOf: Bundle.main.url(forResource: "lagoon", withExtension: "svg")!)!
     var phase = 1.0
     var swim = 0.0
@@ -39,22 +36,6 @@ class PetView: NSView {
     var catchTime = 2.0
     var catIsAway = false
     var dragged = false
-    let seated = catImage("seated")
-    let blinking = catImage("blinking")
-    let eating = catImage("snack")
-    let washing = catImage("wash")
-    let playing = catImage("yarn")
-    let huntPoses = (0..<8).map { pose in
-        (0...4).map { phase in
-            let suffix = phase == 0 ? "" : "-" + String(phase)
-            return catImage("hunt" + String(pose) + suffix)
-        }
-    }
-    lazy var walkFrames = (0..<24).map { index -> NSImage in
-        let subframe = index % 3
-        let suffix = subframe == 0 ? "" : "-" + String(subframe)
-        return catImage("walk" + String(index / 3) + suffix)
-    }
     var rates: (Double, Double)?
     var blink = false
     var aiMood = "calm"
@@ -65,7 +46,11 @@ class PetView: NSView {
     override var isFlipped: Bool { true }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
-    init(frame: NSRect, life: PetLife = PetLife()) {
+    init(frame: NSRect, life: PetLife = PetLife(), companionDefaults: UserDefaults = .standard) {
+        self.companionDefaults = companionDefaults
+        let saved = companionDefaults.string(forKey: "companionID")
+        let choice = Companion.all.first { $0.id == saved }
+        art = choice.flatMap { try? CompanionArt($0) } ?? (try! CompanionArt(Companion.all[0]))
         self.life = life
         super.init(frame: frame)
         toolTip = "杨铁柱 · ↓ 下载 / ↑ 上传\n摸猫头、点鱼漂钓鱼，右键喂食或陪玩"
@@ -181,6 +166,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             info.tag = tag
         }
         menu.addItem(.separator())
+        pet.addCompanions(to: menu)
         let care: [(String, Selector)] = [("摸摸头", #selector(PetView.pat)), ("喂一条小鱼", #selector(PetView.feed)), ("陪玩毛线球", #selector(PetView.play)), ("提竿钓鱼", #selector(PetView.reelIn)), ("哄它睡觉", #selector(PetView.nap))]
         for (title, action) in care {
             menu.addItem(withTitle: title, action: action, keyEquivalent: "").target = pet
@@ -288,11 +274,34 @@ if CommandLine.arguments.contains("--check") {
     }
     exit(0)
 }
+if CommandLine.arguments.contains("--test-companions") {
+    let domain = "yangtiezhu.test." + UUID().uuidString
+    let prefs = UserDefaults(suiteName: domain)!
+    prefs.set("removed-companion", forKey: "companionID")
+    func makeView() -> PetView {
+        PetView(frame: NSRect(origin: .zero, size: petSize), life: PetLife(defaults: prefs), companionDefaults: prefs)
+    }
+    let view = makeView()
+    precondition(view.art.companion.id == "bobtail")
+    let parent = NSMenu()
+    view.addCompanions(to: parent)
+    let picker = parent.items[0].submenu!
+    for (index, choice) in Companion.all.enumerated() {
+        picker.performActionForItem(at: index)
+        precondition(view.art.companion.id == choice.id && picker.items[index].state == .on)
+        precondition(view.art.walkFrames.count == 24 && view.art.huntPoses.flatMap { $0 }.count == 40)
+        precondition(makeView().art.companion.id == choice.id)
+    }
+    prefs.removePersistentDomain(forName: domain)
+    print("Passed companion menu, animation frames, saved selection and fallback")
+    exit(0)
+}
 if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "--preview" {
     let suite = "netpet.preview." + UUID().uuidString
     let prefs = UserDefaults(suiteName: suite)!
     defer { prefs.removePersistentDomain(forName: suite) }
-    let view = PetView(frame: NSRect(origin: .zero, size: petSize), life: PetLife(defaults: prefs))
+    if let choice = ProcessInfo.processInfo.environment["PET_COMPANION"] { prefs.set(choice, forKey: "companionID") }
+    let view = PetView(frame: NSRect(origin: .zero, size: petSize), life: PetLife(defaults: prefs), companionDefaults: prefs)
     switch ProcessInfo.processInfo.environment["CAT_STATE"] {
     case "sleep": view.nap()
     case "play": view.play()
