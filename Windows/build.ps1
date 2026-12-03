@@ -7,8 +7,8 @@ $media = Join-Path $out 'Resources'
 New-Item $media -ItemType Directory -Force | Out-Null
 $fx = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319'
 if (!(Test-Path "$fx/csc.exe")) { $fx = Join-Path $env:WINDIR 'Microsoft.NET/Framework/v4.0.30319' }
-$refs = @('System.dll','System.Core.dll','System.Net.Http.dll','System.Web.Extensions.dll','System.Drawing.dll','System.Windows.Forms.dll','WPF/PresentationCore.dll','WPF/PresentationFramework.dll','WPF/WindowsBase.dll','System.Xaml.dll')
-$options = @('/nologo','/target:winexe','/platform:anycpu','/optimize+','/codepage:65001',"/out:$out/yangtiezhu.exe","/win32manifest:$PSScriptRoot/manifest.xml","/win32icon:$PSScriptRoot/cat.ico")
+$refs = @('mscorlib.dll','System.Xml.dll','System.dll','System.Core.dll','System.Net.Http.dll','System.Web.Extensions.dll','System.Drawing.dll','System.Windows.Forms.dll','WPF/PresentationCore.dll','WPF/PresentationFramework.dll','WPF/WindowsBase.dll','System.Xaml.dll')
+$options = @('/noconfig','/nostdlib+','/nologo','/target:winexe','/platform:anycpu','/optimize+','/codepage:65001',"/out:$out/yangtiezhu.exe","/win32manifest:$PSScriptRoot/manifest.xml","/win32icon:$PSScriptRoot/cat.ico")
 $referencePack = Join-Path ${env:ProgramFiles(x86)} 'Reference Assemblies/Microsoft/Framework/.NETFramework/v4.8'
 foreach ($ref in $refs) {
     $file = Split-Path -Leaf $ref
