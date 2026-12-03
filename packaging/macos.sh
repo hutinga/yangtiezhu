@@ -16,7 +16,7 @@ for arch in arm64 x86_64; do
 done
 exe="$app/Contents/MacOS/yangtiezhu"
 lipo -create "$stage/arm64" "$stage/x86_64" -output "$exe"
-lipo -verify_arch arm64 x86_64 "$exe"
+lipo "$exe" -verify_arch arm64 x86_64
 xattr -cr "$app"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
