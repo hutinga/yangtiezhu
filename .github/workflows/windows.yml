@@ -18,10 +18,12 @@ jobs:
           persist-credentials: false
       - name: Build desktop application and run native smoke tests
         shell: powershell
-        run: ./Windows/build.ps1 -Test
+        run: ./Windows/package.ps1 -Test
       - name: Save tested portable package
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: windows-portable
-          path: build/yangtiezhu-windows.zip
+          name: windows-downloads
+          path: |
+            build/yangtiezhu-windows.zip
+            build/yangtiezhu-windows-setup.exe
           if-no-files-found: error

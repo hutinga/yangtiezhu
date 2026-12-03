@@ -2,13 +2,19 @@
 
 一只会即兴表演的 macOS 与 Windows 桌宠。杨铁柱是橘白短尾猫，会在桌面上散步、藏进纸箱，也会追着随下载流量冒出来的泡泡。接入模型后，它可以自己编一小段动作，并为鼠标靠近的瞬间准备另一种反应。
 
+## 下载安装
+
+| 你的电脑 | 点这里下载 | 安装方式 |
+| --- | --- | --- |
+| **Windows 10 / 11** | **[下载 Windows 安装版（EXE）](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows-setup.exe)** | 双击安装包，点「安装」，完成后从开始菜单打开「杨铁柱」。 |
+| **Mac（macOS 13 或更高）** | **[下载 Mac 安装版（PKG）](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-macos-universal.pkg)** | 双击安装包，按向导安装，再到「应用程序」打开「杨铁柱」。Intel 和 Apple 芯片使用同一包。 |
+| Windows，想免安装 | [下载 Windows 便携版（ZIP）](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows.zip) | 完整解压后双击文件夹里的 `yangtiezhu.exe`。 |
+
+Windows 需要 .NET Framework 4.8 或 4.8.1。首次公开发行采用未商业签名的安装包，Windows 或 macOS 可能会提示开发者身份未验证。请从本仓库的 [Releases](https://github.com/hutinga/yangtiezhu/releases) 下载。[Windows 使用与卸载说明](Windows/README.md)
+
 ![杨铁柱跳进纸箱，探出头，又悄悄缩回去](docs/peek.gif)
 
-## Windows 10 / 11
-
-[下载 Windows 便携版 ZIP](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows.zip)，完整解压后双击 `yangtiezhu.exe`。Windows 版支持副屏漫游、网速面板、互动玩具、定时全屏出场和可选 AI。运行需要 .NET Framework 4.8 或 4.8.1。[Windows 操作、隐私与构建说明](Windows/README.md)
-
-## macOS
+## macOS 源码构建
 
 需要 Mac 和支持 macOS 13 或更高版本的 SDK。安装 Xcode 或 Xcode Command Line Tools 后，在源码目录运行：
 

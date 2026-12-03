@@ -1,6 +1,8 @@
 # 杨铁柱 Windows 版
 
-在 Windows 10 或 11 上，**完整解压** `yangtiezhu-windows.zip` 到一个普通文件夹，然后双击 `yangtiezhu.exe`。程序通过 .NET Framework 4.8 或 4.8.1 运行，`Resources` 文件夹需与 EXE 同级。本发行包采用便携方式，无需管理员权限；EXE 未做商业代码签名。
+Windows 10 / 11 推荐使用 `yangtiezhu-windows-setup.exe`。双击安装，完成后可在开始菜单搜索「杨铁柱」。通过系统「设置 → 应用 → 已安装的应用」卸载，养成存档保留在当前用户目录。
+
+使用免安装版时，**完整解压** `yangtiezhu-windows.zip` 到一个普通文件夹，然后双击 `yangtiezhu.exe`。程序通过 .NET Framework 4.8 或 4.8.1 运行，`Resources` 文件夹需与 EXE 同级。本发行包采用便携方式，无需管理员权限；EXE 未做商业代码签名。
 
 猫咪默认在副屏散步，没有副屏时使用主屏。右上角的小面板每秒更新网卡的合计下载和上传速率。点猫可以摸头，右键猫咪或网速面板可以喂鱼、钓鱼、洗脸、哄睡、切换屏幕或打开玩具盒。点纸箱可以让它探头，下载流量越大，泡泡升得越快。托盘图标可以找回桌宠或退出。
 
@@ -21,3 +23,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Windows\build.ps1 -Test
 ```
 
 构建使用 .NET Framework 自带的 C# 编译器、WPF 和系统程序集，无需 NuGet 包。`-Test` 会打开测试窗口，验证透明绘制、动作切换、全屏出场、网卡计数器和本机模拟模型服务。输出为 `build/yangtiezhu-windows.zip`。
+
+如需生成安装向导，安装 Inno Setup 6 后运行 `Windows/package.ps1 -Test`。它也会验证安装、副本启动以及卸载。
