@@ -1,8 +1,12 @@
 # 杨铁柱 Windows 版
 
-Windows 10 / 11 推荐使用 `yangtiezhu-windows-setup.exe`。双击安装，完成后可在开始菜单搜索「杨铁柱」。通过系统「设置 → 应用 → 已安装的应用」卸载，养成存档保留在当前用户目录。
+## 下载安装
 
-使用免安装版时，**完整解压** `yangtiezhu-windows.zip` 到一个普通文件夹，然后双击 `yangtiezhu.exe`。程序通过 .NET Framework 4.8 或 4.8.1 运行，`Resources` 文件夹需与 EXE 同级。本发行包采用便携方式，无需管理员权限；EXE 未做商业代码签名。
+**[点击下载 Windows 10 / 11 安装版（EXE）](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows-setup.exe)**。双击安装，完成后可在开始菜单搜索「杨铁柱」。通过系统「设置 → 应用 → 已安装的应用」卸载，养成存档保留在当前用户目录。
+
+想免安装，可以[点击下载 Windows 便携版（ZIP）](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows.zip)。把整个压缩包解压到同一个文件夹，再双击里面的 `yangtiezhu.exe`。程序通过 .NET Framework 4.8 或 4.8.1 运行，`Resources` 文件夹需与 EXE 同级。本发行包采用便携方式，无需管理员权限；EXE 未做商业代码签名。
+
+## 第一次打开
 
 猫咪默认在副屏散步，没有副屏时使用主屏。右上角的小面板每秒更新网卡的合计下载和上传速率。点猫可以摸头，右键猫咪或网速面板可以喂鱼、钓鱼、洗脸、哄睡、切换屏幕或打开玩具盒。点纸箱可以让它探头，下载流量越大，泡泡升得越快。托盘图标可以找回桌宠或退出。
 

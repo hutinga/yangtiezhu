@@ -1,33 +1,26 @@
-# 杨铁柱 · yangtiezhu
+# 杨铁柱桌宠
 
-一只会即兴表演的 macOS 与 Windows 桌宠。杨铁柱是橘白短尾猫，会在桌面上散步、藏进纸箱，也会追着随下载流量冒出来的泡泡。接入模型后，它可以自己编一小段动作，并为鼠标靠近的瞬间准备另一种反应。
+一只会在桌面上陪你玩、显示实时网速的橘白短尾猫。安装后就能用，AI 陪伴可以稍后开启。
 
 ## 下载安装
 
-| 你的电脑 | 点这里下载 | 安装方式 |
-| --- | --- | --- |
-| **Windows 10 / 11** | **[下载 Windows 安装版（EXE）](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows-setup.exe)** | 双击安装包，点「安装」，完成后从开始菜单打开「杨铁柱」。 |
-| **Mac（macOS 13 或更高）** | **[下载 Mac 安装版（PKG）](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-macos-universal.pkg)** | 双击安装包，按向导安装，再到「应用程序」打开「杨铁柱」。Intel 和 Apple 芯片使用同一包。 |
-| Windows，想免安装 | [下载 Windows 便携版（ZIP）](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows.zip) | 完整解压后双击文件夹里的 `yangtiezhu.exe`。 |
+[![下载 Windows 安装包](docs/download-windows.svg)](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows-setup.exe) [![下载 Mac 安装包](docs/download-macos.svg)](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-macos-universal.pkg)
 
-Windows 需要 .NET Framework 4.8 或 4.8.1。首次公开发行采用未商业签名的安装包，Windows 或 macOS 可能会提示开发者身份未验证。请从本仓库的 [Releases](https://github.com/hutinga/yangtiezhu/releases) 下载。[Windows 使用与卸载说明](Windows/README.md)
+**Windows 10 / 11**　[直接下载 .exe](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows-setup.exe) → 双击安装 → 在开始菜单打开「杨铁柱」。需要 .NET Framework 4.8 或 4.8.1。
+
+**Mac（macOS 13 或更高）**　[直接下载 .pkg](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-macos-universal.pkg) → 双击安装 → 在「应用程序」打开「杨铁柱」。Apple 芯片和 Intel 芯片都选这个包。
+
+**Windows 免安装**　[直接下载 .zip](https://github.com/hutinga/yangtiezhu/releases/download/v0.2.0/yangtiezhu-windows.zip) → 将整个压缩包解压到同一文件夹 → 双击里面的 `yangtiezhu.exe`。
+
+安装包尚未做商业签名，Mac 版尚未公证。首次打开时，系统可能会提示开发者身份未验证。
+
+## 第一次打开怎么玩
+
+- **找到猫**　有两块屏幕时，先看副屏。旁边的小面板每秒更新一次上传和下载速度。
+- **和它玩**　点猫咪可以摸头。右键猫咪或网速面板，打开「玩具盒」试试「纸箱躲猫猫」。
+- **让它全屏出场**　右键菜单可以安排或关闭定时出场。更多 Windows 操作见 [Windows 使用说明](Windows/README.md)。
 
 ![杨铁柱跳进纸箱，探出头，又悄悄缩回去](docs/peek.gif)
-
-## macOS 源码构建
-
-需要 Mac 和支持 macOS 13 或更高版本的 SDK。安装 Xcode 或 Xcode Command Line Tools 后，在源码目录运行：
-
-```sh
-./build.sh
-open build/杨铁柱.app
-```
-
-构建使用系统的 Swift 编译器和 AppKit，图片随源码提供。构建脚本采用本机临时签名。应用从桌面浮窗提供控制，右键猫咪或网速面板即可打开菜单。
-
-- 点猫咪摸头。右键打开「玩具盒」，选「纸箱躲猫猫」，等它钻进去，再把鼠标移到箱口。
-- 面板每秒显示一次本机上传和下载速率。右键可以喂鱼、陪玩和安排午睡。
-- 有多台显示器时，杨铁柱优先在副屏活动。「活动屏幕」可以更改位置，「全屏出场间隔」可以调整或关闭定时出场。
 
 ## 在 macOS 上让模型编动作
 
@@ -42,6 +35,17 @@ open build/杨铁柱.app
 - 网速在本机通过系统网络接口的字节计数计算。应用偏好保存饱腹度、精力、鱼篓、位置、选项及近期动作类型。
 - 主动开启 AI 后，选定的服务会收到宠物状态、本地小时、鼠标相对猫咪的粗略远近，以及近期动作和玩具互动摘要。发送对话时还会附上本次输入及最多四轮对话上下文。
 - 网速数值、桌面截图、文件、其他应用的设置和按键内容均不在模型请求中。应用只查询距最近一次输入事件的时间，用于在长时间离开时暂停自主请求。聊天上下文保存在内存中。
+
+## macOS 源码构建
+
+需要 Mac 和支持 macOS 13 或更高版本的 SDK。安装 Xcode 或 Xcode Command Line Tools 后，在源码目录运行：
+
+```sh
+./build.sh
+open build/杨铁柱.app
+```
+
+构建使用系统的 Swift 编译器和 AppKit，图片随源码提供。构建脚本采用本机临时签名。
 
 ## 从哪里改起
 
