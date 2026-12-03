@@ -25,4 +25,13 @@ pkgbuild --analyze --root "$stage/root" "$stage/components.plist"
 /usr/libexec/PlistBuddy -c 'Set :0:BundleIsRelocatable false' "$stage/components.plist"
 version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist)
 pkgbuild --root "$stage/root" --component-plist "$stage/components.plist" --install-location /Applications \
-    --ownership recommended --identifier org.yangtiezhu.cat.installer --version "$version" build/yangtiezhu-macos-universal.pkg
+    --ownership recommended --identifier org.yangtiezhu.cat.installer --version "$version" "$stage/component.pkg"
+# pkgbuild can synthesize AppleDouble sidecars even after xattr cleanup. Ship data forks only.
+pkgutil --expand "$stage/component.pkg" "$stage/component"
+COPYFILE_DISABLE=1 /usr/bin/tar -czf "$stage/component/Payload" --format odc \
+    --no-mac-metadata --no-xattrs --no-acls --no-fflags --uid 0 --gid 0 -C "$stage/root" .
+lsbom "$stage/component/Bom" | awk '!/\/\._/' > "$stage/files"
+mkbom -i "$stage/files" "$stage/component/Bom"
+count=$(awk 'END {print NR}' "$stage/files")
+sed -i '' -E "s/numberOfFiles=\"[0-9]+\"/numberOfFiles=\"$count\"/" "$stage/component/PackageInfo"
+pkgutil --flatten "$stage/component" build/yangtiezhu-macos-universal.pkg
