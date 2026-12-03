@@ -1,0 +1,27 @@
+name: Windows desktop
+on:
+  push:
+    paths:
+      - 'Windows/**'
+      - 'Resources/**'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build desktop application and run native smoke tests
+        shell: powershell
+        run: ./Windows/build.ps1 -Test
+      - name: Save tested portable package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-portable
+          path: build/yangtiezhu-windows.zip
+          if-no-files-found: error
