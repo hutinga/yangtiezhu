@@ -42,7 +42,7 @@ enum SettingsChoice {
 func editModelSettings(_ current: ModelSettings?) -> SettingsChoice {
     let dialog = NSAlert()
     dialog.messageText = "AI 设置"
-    let note = "配置仅在本次运行有效。发送对话或开启自主陪伴时，米粒会将互动上下文发给此服务。"
+    let note = "配置仅在本次运行有效。发送对话或开启自主陪伴时，杨铁柱会将互动上下文发给此服务。"
     dialog.informativeText = note
     dialog.addButton(withTitle: "使用此服务")
     dialog.addButton(withTitle: "取消")

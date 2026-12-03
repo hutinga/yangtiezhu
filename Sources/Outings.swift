@@ -32,8 +32,8 @@ private final class Walker: NSView {
         super.init(frame: NSRect(x: 0, y: 0, width: 100, height: 77))
         setAccessibilityElement(true)
         setAccessibilityRole(.button)
-        setAccessibilityLabel("散步的米粒，点按摸头")
-        toolTip = "点米粒摸摸头，右键调整漫游和全屏出场"
+        setAccessibilityLabel("散步的杨铁柱，点按摸头")
+        toolTip = "点杨铁柱摸摸头，右键调整漫游和全屏出场"
     }
     required init?(coder: NSCoder) { fatalError() }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
@@ -101,7 +101,7 @@ private final class VisitView: NSView {
         super.init(frame: frame)
         setAccessibilityElement(true)
         setAccessibilityRole(.button)
-        setAccessibilityLabel("米粒来啦，点按结束全屏出场")
+        setAccessibilityLabel("杨铁柱来啦，点按结束全屏出场")
     }
     required init?(coder: NSCoder) { fatalError() }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
@@ -184,7 +184,7 @@ final class Outings: NSObject {
     var paceFactor = 1.0 { didSet { if oldValue != paceFactor {path=nil} } }
     var roamingEnabled: Bool { roams }
     var isVisiting: Bool { visit != nil }
-    private let voice = stageWindow(size:NSSize(width:200,height:52),title:"米粒说")
+    private let voice = stageWindow(size:NSSize(width:200,height:52),title:"杨铁柱说")
     private let caption = NSTextField(wrappingLabelWithString:"")
     private var voiceUntil = 0.0
     var onToyContact: ((String)->Void)?
@@ -228,7 +228,7 @@ final class Outings: NSObject {
     private var hoverTime = 0.0
     private var lastPointer = NSPoint.zero
     private let sparkView = FireflyView(frame:NSRect(x:0,y:0,width:30,height:30))
-    private let spark = stageWindow(size:NSSize(width:30,height:30),title:"米粒的萤火虫")
+    private let spark = stageWindow(size:NSSize(width:30,height:30),title:"杨铁柱的萤火虫")
     private var restUntil = 0.0
     private var nextVisit = Double.infinity
     private var interval: Int
@@ -244,7 +244,7 @@ final class Outings: NSObject {
         self.defaults = defaults
         display = PetDisplay(rawValue: defaults.string(forKey: "petDisplay") ?? "") ?? .secondary
         walker = Walker(pet: pet)
-        roamWindow = stageWindow(size: walker.bounds.size, title: "米粒散步")
+        roamWindow = stageWindow(size: walker.bounds.size, title: "杨铁柱散步")
         interval = defaults.object(forKey: "visitMinutes") as? Int ?? 25
         scalePercent = defaults.object(forKey: "roamScalePercent") as? Int ?? 200
         roams = defaults.object(forKey: "freeRoam") as? Bool ?? true
@@ -292,7 +292,7 @@ final class Outings: NSObject {
 
     private func resetVisitTimer() { nextVisit = interval == 0 ? .infinity : clock + Double(interval * 60) }
     func addMenu(to menu: NSMenu) {
-        let roaming = menu.addItem(withTitle: "让米粒自由散步", action: #selector(toggleRoam(_:)), keyEquivalent: "")
+        let roaming = menu.addItem(withTitle: "让杨铁柱自由散步", action: #selector(toggleRoam(_:)), keyEquivalent: "")
         roaming.target = self
         roaming.state = roams ? .on : .off
         let toys = NSMenu()
@@ -453,7 +453,7 @@ final class Outings: NSObject {
         endToy()
         stopHunt()
         let area = screen.frame
-        let window = stageWindow(size: area.size, title: "米粒全屏出场")
+        let window = stageWindow(size: area.size, title: "杨铁柱全屏出场")
         window.level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1)
         let canvas = VisitView(frame: NSRect(origin: .zero, size: area.size), pet: pet)
         let shows: [CatToy?]=[nil,.paperball,.hidebox,.bubbles]

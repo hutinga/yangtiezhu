@@ -4,7 +4,7 @@ enum CatToy: String, CaseIterable {
     case paperball, hidebox, bubbles
     var title: String {
         switch self {
-        case .paperball: return "和米粒传纸团"
+        case .paperball: return "和杨铁柱传纸团"
         case .hidebox: return "纸箱躲猫猫"
         case .bubbles: return "戳网速泡泡"
         }
@@ -60,7 +60,7 @@ final class ToyStage: NSView {
         setAccessibilityElement(true)
         setAccessibilityRole(.button)
         setAccessibilityLabel(toy.title)
-        toolTip = [.paperball:"点纸团，给米粒传球",.hidebox:"移近箱口，或点纸箱叫米粒探头",.bubbles:"和米粒一起点破泡泡"][toy]
+        toolTip = [.paperball:"点纸团，给杨铁柱传球",.hidebox:"移近箱口，或点纸箱叫杨铁柱探头",.bubbles:"和杨铁柱一起点破泡泡"][toy]
     }
     required init?(coder:NSCoder) { fatalError() }
     private var reduced: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
@@ -96,11 +96,11 @@ final class ToyStage: NSView {
             vx = direction * .random(in:85...125); vy = -95; cooldown=0.22
             lastMoment="主人把纸团传了回来"; onContact?(lastMoment)
         case .hidebox where boxFrame.insetBy(dx:-3,dy:-4).contains(point):
-            hold=2.0; lastMoment="主人敲敲纸箱，米粒探头看"; onContact?(lastMoment)
+            hold=2.0; lastMoment="主人敲敲纸箱，杨铁柱探头看"; onContact?(lastMoment)
         case .bubbles:
             if let index=hitBubble(point) {
                 pop(index)
-                lastMoment="主人和米粒一起戳破了泡泡"; onContact?(lastMoment)
+                lastMoment="主人和杨铁柱一起戳破了泡泡"; onContact?(lastMoment)
             } else if catFrame.contains(point) {pet.pat()}
         default: if catFrame.contains(point) { pet.pat() }
         }
@@ -147,7 +147,7 @@ final class ToyStage: NSView {
                 facing=side; pose=6; trotting=false
                 let goal=returnX.flatMap { abs($0-ballX)>30 ? $0 : nil }
                 let outward = goal.map { $0>ballX ? 1.0 : -1.0 } ?? (ballX<65 ? 1.0 : ballX>245 ? -1.0 : side)
-                lastMoment=goal == nil ? "米粒追上了纸团，用爪子把它拍飞" : "米粒把纸团朝主人上次传球的位置拍回去"
+                lastMoment=goal == nil ? "杨铁柱追上了纸团，用爪子把它拍飞" : "杨铁柱把纸团朝主人上次传球的位置拍回去"
                 returnX=nil
                 vx=outward * .random(in:95...170); vy = -Double.random(in:55...105); cooldown=1.18
             } else {windup=0}
@@ -163,7 +163,7 @@ final class ToyStage: NSView {
             } else {
                 let near=pointer.map{hypot($0.x-boxX,$0.y-88)<(shy ? 90 : 64)} ?? false
                 hold=max(0,hold-delta)
-                if near && hold==0 {lastMoment="主人靠近箱口，米粒缩回去只露出耳朵"}
+                if near && hold==0 {lastMoment="主人靠近箱口，杨铁柱缩回去只露出耳朵"}
                 let target=hold>0 ? 1 : near ? 0.0 : (0.73+0.23*sin(t*1.6))
                 peek+=(target-peek)*(1-exp(-delta*(near && hold==0 ? 8 : 4)))
                 catX=boxX+4*sin(t*1.25)*peek; catY=153-42*peek; pose=1
@@ -188,7 +188,7 @@ final class ToyStage: NSView {
                 catY=132-(reduced ? 6 : jumpHeight)*sin(.pi*u)
                 pose=u<0.75 ? 4 : 5
                 let paw=NSPoint(x:catX+facing*32,y:catY-23)
-                if let i=bubbles.indices.first(where:{ hypot(bubbles[$0].x-paw.x,bubbles[$0].y-paw.y)<bubbles[$0].radius+10 }) {pop(i); lastMoment="米粒跳起来，用前爪戳破了一个泡泡"}
+                if let i=bubbles.indices.first(where:{ hypot(bubbles[$0].x-paw.x,bubbles[$0].y-paw.y)<bubbles[$0].radius+10 }) {pop(i); lastMoment="杨铁柱跳起来，用前爪戳破了一个泡泡"}
                 if jump==0 {catY=132}
             } else if let b=bubbles.filter({$0.y>47 && $0.y<110}).min(by:{abs($0.x-catX)<abs($1.x-catX)}) {
                 let sign=b.x>catX ? 1.0 : -1.0

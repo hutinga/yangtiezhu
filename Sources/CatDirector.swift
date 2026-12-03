@@ -47,7 +47,7 @@ final class CatDirector: NSObject {
     }
     func addMenu(_ menu:NSMenu) {
         menu.addItem(withTitle:"AI 设置…",action:#selector(configure),keyEquivalent:"").target=self
-        menu.addItem(withTitle:"和米粒说话…",action:#selector(openChat),keyEquivalent:"").target=self
+        menu.addItem(withTitle:"和杨铁柱说话…",action:#selector(openChat),keyEquivalent:"").target=self
         let item=menu.addItem(withTitle:"AI 自主陪伴",action:#selector(toggle(_:)),keyEquivalent:"")
         item.target=self; item.state=automatic ? .on : .off
         automaticItem=item
@@ -99,7 +99,7 @@ final class CatDirector: NSObject {
         fromUser=line != nil
         observed=pet.life.interactions
         let mine=generation
-        if fromUser { chat.setBusy(true); chat.setStatus("米粒正在听你说…") }
+        if fromUser { chat.setBusy(true); chat.setStatus("杨铁柱正在听你说…") }
         let life=pet.life
         if fromUser { outings.endToy() }
         var moves=CatMove.allCases.map(\.rawValue)
@@ -153,7 +153,7 @@ final class CatDirector: NSObject {
     }
     private func finishGesture() {
         if let play=outings.gesture,play.reacted {
-            touchNote="鼠标凑近，米粒改成了 "+play.phrase.signature
+            touchNote="鼠标凑近，杨铁柱改成了 "+play.phrase.signature
             rememberBody(play.phrase)
         }
         outings.endGesture()
@@ -214,10 +214,10 @@ final class CatDirector: NSObject {
         pet.life.say(step.line,now:now,seconds:min(9,duration))
         outings.sayBesideCat(step.line,seconds:min(9,duration))
         if fromUser {
-            if !step.line.isEmpty { chat.append("米粒",step.line); firstReply += step.line }
-            chat.setStatus("米粒"+pet.life.status)
+            if !step.line.isEmpty { chat.append("杨铁柱",step.line); firstReply += step.line }
+            chat.setStatus("杨铁柱"+pet.life.status)
             if pending.isEmpty, let line=userLine {
-                history.append(["主人":line,"米粒":firstReply,"动作":step.action.rawValue])
+                history.append(["主人":line,"杨铁柱":firstReply,"动作":step.action.rawValue])
                 history=Array(history.suffix(4))
             }
         }
@@ -235,7 +235,7 @@ final class CatDirector: NSObject {
     func tick() {
         if lastTouch != pet.life.interactions {
             lastTouch=pet.life.interactions
-            touchNote="刚才主人与米粒互动，米粒"+pet.life.status
+            touchNote="刚才主人与杨铁柱互动，杨铁柱"+pet.life.status
             if automatic && failures == 0 && task == nil && !fromUser {
                 let earliest=max(Date().addingTimeInterval(12),lastReplyAt.addingTimeInterval(60))
                 nextIdle=min(nextIdle,earliest)

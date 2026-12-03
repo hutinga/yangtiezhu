@@ -68,11 +68,11 @@ class PetView: NSView {
     init(frame: NSRect, life: PetLife = PetLife()) {
         self.life = life
         super.init(frame: frame)
-        toolTip = "网速喵 · ↓ 下载 / ↑ 上传\n摸猫头、点鱼漂钓鱼，右键喂食或陪玩"
+        toolTip = "杨铁柱 · ↓ 下载 / ↑ 上传\n摸猫头、点鱼漂钓鱼，右键喂食或陪玩"
         setAccessibilityElement(true)
         setAccessibilityRole(.button)
-        setAccessibilityHelp("点按摸摸米粒，睡着时点按可叫醒")
-        setAccessibilityLabel("网速喵")
+        setAccessibilityHelp("点按摸摸杨铁柱，睡着时点按可叫醒")
+        setAccessibilityLabel("杨铁柱")
     }
     required init?(coder: NSCoder) { fatalError() }
 
@@ -168,7 +168,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         window.isReleasedWhenClosed = false
         window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .canJoinAllApplications, .ignoresCycle]
         window.level = pinned ? .floating : .normal
-        window.title = "网速喵"
+        window.title = "杨铁柱"
         pet = PetView(frame: NSRect(origin: .zero, size: petSize))
         pet.onRelease = { [weak self] in self?.keepVisible() }
         window.contentView = pet
@@ -176,7 +176,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.delegate = self
         menu.autoenablesItems = false
         for tag in 1...2 {
-            let info = menu.addItem(withTitle: "米粒", action: nil, keyEquivalent: "")
+            let info = menu.addItem(withTitle: "杨铁柱", action: nil, keyEquivalent: "")
             info.isEnabled = false
             info.tag = tag
         }
@@ -198,7 +198,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         pin.state = pinned ? .on : .off
         menu.addItem(withTitle: "回到右上角", action: #selector(home), keyEquivalent: "").target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: "退出网速喵", action: #selector(quit), keyEquivalent: "").target = self
+        menu.addItem(withTitle: "退出杨铁柱", action: #selector(quit), keyEquivalent: "").target = self
         if let origin = UserDefaults.standard.string(forKey: "origin") {
             window.setFrameOrigin(NSPointFromString(origin))
             keepVisible()
@@ -231,7 +231,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationWillTerminate(_ notification: Notification) { pet?.life.save() }
     func menuNeedsUpdate(_ menu: NSMenu) {
         let life = pet.life
-        menu.item(withTag: 1)?.title = "米粒 · " + ((pet.catIsAway && life.activity == .idle) ? "在桌上散步" : life.status)
+        menu.item(withTag: 1)?.title = "杨铁柱 · " + ((pet.catIsAway && life.activity == .idle) ? "在桌上散步" : life.status)
         menu.item(withTag: 2)?.title = "饱腹 " + String(life.fullness) + "   精力 " + String(life.energy) + "   " + life.relationship + " ♥" + String(life.bond)
         for item in menu.items {
             if item.action == #selector(PetView.feed) { item.title = "喂一条小鱼（鱼篓 " + String(life.fish) + "）" }
@@ -243,7 +243,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         pet.rates = monitor.sample()
         if let rates = pet.rates {
             let d = speed(rates.0), u = speed(rates.1)
-            pet.setAccessibilityValue("米粒" + pet.life.status + "，下载 " + d.0 + " " + d.1 + "，上传 " + u.0 + " " + u.1)
+            pet.setAccessibilityValue("杨铁柱" + pet.life.status + "，下载 " + d.0 + " " + d.1 + "，上传 " + u.0 + " " + u.1)
         }
         pet.needsDisplay = true
     }
@@ -309,6 +309,17 @@ if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "--preview" {
     exit(0)
 }
 app.setActivationPolicy(.accessory)
+// Retain pet progress and display choices when upgrading from the first public release.
+let preferences = UserDefaults.standard
+if !preferences.bool(forKey: "didMigrateFirstRelease") {
+    let previous = preferences.persistentDomain(forName: "org.mili-desktop.cat") ?? [:]
+    let keys = ["moonCat.life.v1", "petDisplay", "visitMinutes", "roamScalePercent", "freeRoam",
+                "origin", "float", "cat.recentBodies", "cat.autonomousOpenings"]
+    for key in keys where preferences.object(forKey: key) == nil {
+        if let value = previous[key] { preferences.set(value, forKey: key) }
+    }
+    preferences.set(true, forKey: "didMigrateFirstRelease")
+}
 let delegate = AppDelegate()
 app.delegate = delegate
 app.run()

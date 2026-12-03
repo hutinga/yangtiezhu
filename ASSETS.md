@@ -5,8 +5,8 @@ The Swift source, build script and documentation use the MIT license. The visual
 | Files | Origin and modifications |
 | --- | --- |
 | walk*.png | Walking poses reference “Orange Tabby” by vinish.dev, licensed under CC BY 4.0. The tail proportions were shortened in Blender and eight sampled poses guided new AI-generated orange-and-white bobtail artwork. The sprite frames were cropped, interpolated and aligned. [Original model and license](https://vinish.dev/free-3d-models/cats) |
-| hunt*.png, seated.png, blinking.png, sleep.png, snack.png, wash.png, yarn.png | AI-generated domestic cat artwork for Mili. The images were cropped, isolated and prepared for animation. |
-| lagoon.svg, Mili.icns | Project-created lagoon illustration and cat icon. |
+| hunt*.png, seated.png, blinking.png, sleep.png, snack.png, wash.png, yarn.png | AI-generated domestic cat artwork for yangtiezhu. The images were cropped, isolated and prepared for animation. |
+| lagoon.svg, yangtiezhu.icns | Project-created lagoon illustration and cat icon. |
 | docs/peek.gif | In-app paper-box game rendered against a plain backdrop from the project artwork. |
 
-For attribution, credit Mili contributors and retain the model credit above when sharing the walking artwork.
+For attribution, credit yangtiezhu contributors and retain the model credit above when sharing the walking artwork.

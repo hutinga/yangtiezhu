@@ -13,7 +13,7 @@ final class CatConversation: NSObject {
         super.init()
         let frame = NSRect(x:0,y:0,width:396,height:278)
         panel = NSPanel(contentRect:frame, styleMask:[.titled,.closable,.utilityWindow], backing:.buffered,defer:false)
-        panel.title = "和米粒说话"
+        panel.title = "和杨铁柱说话"
         panel.isReleasedWhenClosed = false
         panel.hidesOnDeactivate = false
         panel.level = .floating
@@ -34,7 +34,7 @@ final class CatConversation: NSObject {
         content.addSubview(scroll)
         entry.frame = NSRect(x:16,y:39,width:296,height:28)
         entry.placeholderString = "先洗洗脸，再坐下来陪我"
-        entry.setAccessibilityLabel("给米粒的话")
+        entry.setAccessibilityLabel("给杨铁柱的话")
         entry.target = self
         entry.action = #selector(send)
         content.addSubview(entry)
@@ -47,7 +47,7 @@ final class CatConversation: NSObject {
         status.font = .systemFont(ofSize:11)
         status.textColor = .secondaryLabelColor
         content.addSubview(status)
-        setStatus("右键米粒，选择「AI 设置」连接模型服务")
+        setStatus("右键杨铁柱，选择「AI 设置」连接模型服务")
     }
     func show() {
         if !panel.isVisible, let screen = NSScreen.screens.first(where:{$0.frame.contains(NSEvent.mouseLocation)}) {

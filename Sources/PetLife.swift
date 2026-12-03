@@ -24,7 +24,7 @@ final class PetLife {
     private var ends = 0.0
     private var idleTurns = 0
     private(set) var activity: CatActivity = .idle
-    private(set) var words = "我叫米粒，摸摸头？"
+    private(set) var words = "我叫杨铁柱，摸摸头？"
     private var wordsUntil: Double
     var fish: Int { stats.fish }
     var bond: Int { stats.bond }

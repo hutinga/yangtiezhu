@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>米粒</string>
+	<string>杨铁柱</string>
 	<key>CFBundleExecutable</key>
-	<string>Mili</string>
+	<string>yangtiezhu</string>
 	<key>CFBundleIconFile</key>
-	<string>Mili.icns</string>
+	<string>yangtiezhu.icns</string>
 	<key>CFBundleIdentifier</key>
-	<string>org.mili-desktop.cat</string>
+	<string>org.yangtiezhu.cat</string>
 	<key>CFBundleName</key>
-	<string>米粒</string>
+	<string>杨铁柱</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.1.0</string>
+	<string>0.1.1</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>13.0</string>
 	<key>LSUIElement</key>
